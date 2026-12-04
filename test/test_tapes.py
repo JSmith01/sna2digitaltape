@@ -33,7 +33,7 @@ The snapshots, each to send the planner a different way:
   lock48     128K locked as a 48K: a 48K tape, which loads on a 48K too
 
 The 48K tapes run on a 48K, a 128K, a +3 and a Pentagon, the 128K ones on all but the 48K. Then
-'roomy' and 'b128' from WAVs at 44.1 and 48 kHz; 'roomy' with 2 ms of silence in its A1 block, which
+'roomy' and 'b128' from WAVs at 44.1 kHz (--rate-cd) and 48 kHz (the default); 'roomy' with 2 ms of silence in its A1 block, which
 must stop the loader at its HALT with interrupts off and a red border; and 'b128' on a 48K, which must
 stop at RST 8 with error 4 (Out of memory).
 
@@ -392,12 +392,14 @@ def check(kind, machine, how, exe):
         path = Path(tmp) / ('s.sna' if kind in ('sna', 'shadow') else 's.z80')
         (write_sna if path.suffix == '.sna' else write_z80)(snap, path)
         tape = Path(tmp) / ('t.wav' if how.startswith('wav') else 't.tzx')
-        extra = ['--rate', how[3:]] if how.startswith('wav') else []
+        extra = ['--rate-cd'] if how == 'wav44100' else []          # 48 kHz is the default
         r = subprocess.run([exe, str(path), '-o', str(tape), '--quick', '--name', kind] + extra,
                            capture_output=True, text=True)
         if r.returncode:
             return f'{kind}, {machine}, {how}', False, r.stderr.strip()
         report = r.stdout
+        if how.startswith('wav') and struct.unpack('<I', tape.read_bytes()[24:28])[0] != int(how[3:]):
+            return f'{kind}, {machine}, {how}', False, 'the WAV is not at the expected rate'
         if how.startswith('wav'):
             tzx = Path(tmp) / 't.tzx'
             subprocess.run([exe, str(path), '-o', str(tzx), '--quick', '--name', kind], check=True,

@@ -9,7 +9,7 @@ loader, 20-24 bytes are left behind, below the game's stack pointer.
 ```sh
 make                                          # needs a C compiler and zlib
 ./sna2digitaltape game.z80 -o game.wav        # or .tzx, .pzx
-./sna2digitaltape game.sna -o game.wav --rate 48000 --rom standard
+./sna2digitaltape game.sna -o game.wav --rate-cd --rom standard
 ```
 
 It is one program, with nothing to install and no tools to call: copy it anywhere.
@@ -33,7 +33,8 @@ does, 16.4 s in the median; about 7.4 s of that is the BASIC part, which loads a
 | `-o`, `--out FILE` | the tape: `.wav` (16-bit mono), `.tzx` or `.pzx` |
 | `--rom fast` | the BASIC part with bits and pilots cut close to what the ROM's loader takes (with a 10% margin) and no pause after its header. The default. |
 | `--rom standard` | the BASIC part as the ROM saves it, 1 s pauses |
-| `--rate HZ` | for a WAV: 44100 (the default) or 48000 |
+| `--rate HZ` | for a WAV: the sample rate, 48000 by default |
+| `--rate-cd` | for a WAV: 44100, as on a CD |
 | `--name NAME` | the program's name on the tape (default: the file's name) |
 | `--quick` | ZX0's quick mode: a slightly longer tape, made in a few seconds instead of up to half a minute |
 | `--target auto` | a 128K snapshot makes a 128K tape, unless its paging is locked as a 48K has it: then a 48K tape, which loads on a 48K too. The default. |

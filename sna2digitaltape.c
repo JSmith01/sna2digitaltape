@@ -2154,8 +2154,8 @@ static void report(const Plan *p, const Tape *tp)
 /* ------------------------------------------------------------------ main */
 
 static const char USAGE[] =
-    "usage: sna2digitaltape SNAPSHOT -o OUT [--rom fast|standard] [--name NAME] [--rate HZ]\n"
-    "                       [--quick] [--target auto|48k|128k]\n"
+    "usage: sna2digitaltape SNAPSHOT -o OUT [--rom fast|standard] [--name NAME]\n"
+    "                       [--rate HZ | --rate-cd] [--quick] [--target auto|48k|128k]\n"
     "\n"
     "Make a tape from a snapshot (.sna or .z80) of a 48K, 128K, +2, +2A, +3 or Pentagon 128: a\n"
     "ROM-loaded BASIC program, then the snapshot in A1 blocks, which starts the game where the\n"
@@ -2164,7 +2164,8 @@ static const char USAGE[] =
     "  -o, --out OUT     the tape: .tzx, .pzx or .wav\n"
     "  --rom             the ROM stage: 'fast' (the default: F10 timing, short pauses) or 'standard'\n"
     "  --name NAME       the program name on the tape (default: from the file name)\n"
-    "  --rate HZ         for a .wav (default 44100)\n"
+    "  --rate HZ         for a .wav (default 48000)\n"
+    "  --rate-cd         for a .wav: 44100, as on a CD\n"
     "  --quick           ZX0's quick mode: a little bigger, much sooner\n"
     "  --target          the tape's machine: auto (the default) makes a 128K snapshot's tape for a\n"
     "                    128K, unless its paging is locked as a 48K's; 48k takes the 48K the Z80 sees\n"
@@ -2187,7 +2188,7 @@ static const char *ext_of(const char *path)
 int main(int argc, char **argv)
 {
     const char *in = NULL, *out = NULL, *rom = "fast", *name = NULL, *target = "auto";
-    int rate = 44100, quick = 0;
+    int rate = 48000, quick = 0;
     for (int i = 1; i < argc; i++) {
         const char *a = argv[i];
 #define VALUE() (i + 1 < argc ? argv[++i] : (usage_error("an option needs a value"), ""))
@@ -2202,6 +2203,8 @@ int main(int argc, char **argv)
             name = VALUE();
         } else if (!strcmp(a, "--rate")) {
             rate = atoi(VALUE());
+        } else if (!strcmp(a, "--rate-cd")) {
+            rate = 44100;
         } else if (!strcmp(a, "--target")) {
             target = VALUE();
         } else if (!strcmp(a, "--quick")) {
