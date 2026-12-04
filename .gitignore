@@ -1,0 +1,8 @@
+/sna2digitaltape
+__pycache__/
+*.tzx
+*.pzx
+*.wav
+*.sna
+*.z80
+.DS_Store
