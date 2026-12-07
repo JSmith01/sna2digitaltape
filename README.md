@@ -16,7 +16,7 @@ It is one program, with nothing to install and no tools to call: copy it anywher
 
 **Status:** everything here has run only in simulation, on a cycle-counting Z80 core with each model's
 contention and the tape's edges (the test, below; the A1 format was also put through a model of a player
-and the EAR input, in [zx-p4-tape](https://github.com/JSmith01/zx-p4-tape/tree/experiment/sna2tape/dig)). It has not been tried on a
+and the EAR input, in [zx-p4-tape](https://github.com/JSmith01/zx-p4-tape/tree/main/dig)). It has not been tried on a
 real Spectrum yet.
 
 ## How fast
@@ -101,7 +101,7 @@ no other redundancy: a digital player has no dropouts, and a bad block stops the
 The WAV places each edge at its exact time between samples, as a band-limited step, and moves it so that
 the wave crosses zero where the format says. The TZX and PZX are for emulators; A1's short halves need
 one that plays tape pulses exactly and in real time. The design and the measurements behind it are in
-zx-p4-tape's [`dig/`](https://github.com/JSmith01/zx-p4-tape/tree/experiment/sna2tape/dig) and [`docs/experiments/`](https://github.com/JSmith01/zx-p4-tape/tree/experiment/sna2tape/docs/experiments).
+zx-p4-tape's [`dig/`](https://github.com/JSmith01/zx-p4-tape/tree/main/dig) and [`docs/experiments/`](https://github.com/JSmith01/zx-p4-tape/tree/main/docs/experiments).
 
 ## Testing
 
@@ -126,7 +126,7 @@ the A1 loader (`asm/digload.asm`) and the ZX0 unpacker (`asm/dzx0_standard.asm`)
 hold an address marked so they can be moved. After changing either, or the BASIC line, remake it with
 `make blobs` (needs [sjasmplus](https://github.com/z00m128/sjasmplus)).
 
-This is the C port of [`dig/sna2tape.py`](https://github.com/JSmith01/zx-p4-tape/tree/experiment/sna2tape/dig/sna2tape.py) in zx-p4-tape, and writes the same
+This is the C port of [`dig/sna2tape.py`](https://github.com/JSmith01/zx-p4-tape/blob/main/dig/sna2tape.py) in zx-p4-tape, and writes the same
 tapes, byte for byte; that repository's test runs both and compares them.
 
 ## Licence

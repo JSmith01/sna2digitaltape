@@ -8,7 +8,7 @@
  *
  * It packs with its own ZX0 and writes the Z80 code itself, with the A1 loader and the ZX0 unpacker
  * from blobs.h (tools/gen_blobs.py). It is the C port of dig/sna2tape.py in
- * https://github.com/JSmith01/zx-p4-tape (branch experiment/sna2tape), and writes the same tapes.
+ * https://github.com/JSmith01/zx-p4-tape, and writes the same tapes.
  *
  * Copyright (c) 2026 Dmitry Zlygin. MIT licence (LICENSE).
  *
